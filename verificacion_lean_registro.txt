@@ -1,0 +1,17 @@
+﻿EXIT_CODE_EXTRACT: 0
+EXIT_CODE_VERIFICADO: 0
+LEAN_ACTIVOS: 0
+--- Teorema572CierreCaso2PosII.lean ---
+'CuadradosMagicos3x3.Nivel3.cierre_caso2_coprimalidad_posII_mmm_c1' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+--- Teorema572CierreCaso2PosIIVerificado.lean ---
+'CuadradosMagicos3x3.Nivel3.cierre_caso2_coprimalidad_posII_mmm_c1' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MILO.Teorema572.identidades_medio_angulo_posII_mmm_c1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MILO.Teorema572.divisibilidad_P2_Xp2_posII_mmm_c1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MILO.Teorema572.cierre_completo_caso2_desde_norma' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MILO.Teorema572.cierre_caso1_paridad_posII_mmm_c1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MILO.Teorema572.necesidad_hipotesis_572' does not depend on any axioms
+'MILO.Teorema572.teorema_maestro_572' depends on axioms: [propext, Classical.choice, Quot.sound]

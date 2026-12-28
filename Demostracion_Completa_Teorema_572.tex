@@ -1,0 +1,217 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,url}
+
+\setlength{\hoffset}{0cm}
+\setlength{\voffset}{0cm}
+\setlength{\oddsidemargin}{-0.04cm}
+\setlength{\evensidemargin}{-0.04cm}
+\setlength{\textwidth}{16cm}
+\setlength{\topmargin}{-0.04cm}
+\setlength{\headheight}{0cm}
+\setlength{\headsep}{0cm}
+\setlength{\textheight}{24.7cm}
+\setlength{\footskip}{1cm}
+\setlength{\emergencystretch}{3em}
+\def\UrlBreaks{\do\/\do\_\do\.\do\-}
+
+\newcounter{tablacnt}
+\newcommand{\tablacaption}[1]{%
+  \refstepcounter{tablacnt}%
+  \par\smallskip\noindent\textbf{Tabla \thetablacnt:} #1\par\medskip
+}
+
+\title{\textbf{Demostraci\'on Completa del Teorema \#572 de MILO}\\[0.35em]
+\large Cierre por Coprimalidad del Caso 2 de Posici\'on II $(-1,-1,-1)$ en $c = 1$ (\path{cierre_caso2_coprimalidad_posII_mmm_c1})}
+\author{Guillermo Antonio Rojas Avil\'es\\
+MILO, Honda, Tolima, Colombia\\
+\url{https://cuadradosmagicos3x3.com/}}
+\date{27 de diciembre de 2026}
+
+\begin{document}
+\maketitle
+
+\section{Introducci\'on y alcance del resultado}
+
+Este documento presenta la demostraci\'on completa, paso a paso y autocontenida del \textbf{Teorema~\#572} del \'Indice Maestro del Proyecto MILO (\path{CuadradosMagicos3x3.Nivel3.cierre_caso2_coprimalidad_posII_mmm_c1}, Secci\'on~8.7, \path{FORMAL_N3/AuditoriaSeccion8_7.lean}, l\'ineas~67--91), junto con todos sus motores estructurales verificados en SymPy~1.14.0 y Lean~4.36.0.
+
+El marco matem\'atico es el problema $9/9$ estrictamente positivo ($+z_i^2 > 0$, nueve cuadrados perfectos enteros positivos, distintos y primitivos, con las ocho sumas m\'agicas iguales a $3 E^2$). En el Nivel~3 ($N_3$, centros triprimos $E = p^a q^b r^c$ con primos distintos $p, q, r \equiv 1 \pmod 4$), tras el cierre incondicional de $N_1$ y $N_2$, la Secci\'on~8.7 culmina el cierre del bloque triplemente central ($16/16$ TC) de $c = 1$. Dentro de la configuraci\'on Posici\'on~II con signos $(-1, -1, -1)$, la reducci\'on firmada produce dos casos exhaustivos: el Caso~1 (cerrado por paridad) y el Caso~2 (cerrado por el Teorema~\#572 mediante coprimalidad de B\'ezout).
+
+\medskip
+\noindent\textbf{Enunciado completo del Teorema \#572 y sus motores estructurales.}
+Sean $R, I, u_q, v_q, u_r, v_r, P, A_m, B_m, D_0, X_p, Y_p, Q, W \in \mathbb{Z}$, y den\'otese por $\operatorname{Coprimos}(x, y)$ la existencia de $a, b \in \mathbb{Z}$ con $a x + b y = 1$:
+\begin{enumerate}
+  \item \textbf{Teorema \#572 (\path{cierre_caso2_coprimalidad_posII_mmm_c1}):} si $1 < P$, $P^2 \mid X_p^2$, $D_0 = \pm X_p B_m$ y $\operatorname{Coprimos}(P, D_0)$, entonces se obtiene \path{False}.
+  \item \textbf{Identidades de medio \'angulo (\path{identidades_medio_angulo_posII_mmm_c1}):} verificaci\'on polin\'omica exacta de las cinco identidades bilineales en $(R, I, u_q, v_q, u_r, v_r)$.
+  \item \textbf{Puente de norma (\path{divisibilidad_P2_Xp2_posII_mmm_c1}):} si $X_p^2 + Y_p^2 = P^2 Q W$ y $Y_p^2 = 4 P^2 B_m^2$, entonces $P^2 \mid X_p^2$.
+  \item \textbf{Cierre completo del Caso 2 (\path{cierre_completo_caso2_desde_norma}):} si $1 < P$, $X_p^2 + Y_p^2 = P^2 Q W$, $Y_p^2 = 4 P^2 B_m^2$, $D_0 = \pm X_p B_m$ y $\operatorname{Coprimos}(P, D_0)$, entonces \path{False}.
+  \item \textbf{Cierre complementario del Caso 1 (\path{cierre_caso1_paridad_posII_mmm_c1}):} si $R, u_q, u_r$ son impares, $I, v_q, v_r$ son pares y $X_p = \pm 2 P A_m$, entonces \path{False}.
+  \item \textbf{Testigos de necesidad (\path{necesidad_hipotesis_572}):} certificaci\'on sin axiomas de $(1, 3, 1, 3)$ y $(5, 5, 1, 5)$.
+  \item \textbf{Teorema Maestro (\path{teorema_maestro_572}):} cierre unificado de ambos casos de Posici\'on~II $(-1,-1,-1)$.
+\end{enumerate}
+
+\medskip
+\noindent\textbf{Delimitaci\'on honesta del alcance.}
+El Teorema~\#572 y sus motores cierran incondicionalmente el Caso~2 (y junto con el Caso~1, toda la configuraci\'on Posici\'on~II $(-1,-1,-1)$ dentro del bloque $16/16$ TC de $c = 1$) para todos los primos $p, q, r \equiv 1 \pmod 4$ y todos los exponentes $a, b, c \ge 1$. Permanecen abiertos los sectores residuales de $c = 1$ (SC y TNC), las ramas abiertas de $c = 2$, el cierre global de $N_3$ y el problema general $9/9$ para $\omega(E) \ge 4$.
+
+\section{Paso 1: Derivaci\'on exacta de las cinco identidades de medio \'angulo}
+
+Definimos las cantidades polin\'omicas enteras
+\begin{align*}
+  Q &= u_q^2 + v_q^2, & W &= u_r^2 + v_r^2, & S &= u_q^2 - v_q^2, & J &= 2 u_q v_q, \\
+  T &= u_r^2 - v_r^2, & K &= 2 u_r v_r, & A_p &= u_q u_r - v_q v_r, & B_p &= u_q v_r + v_q u_r, \\
+  A_m &= u_q u_r + v_q v_r, & B_m &= v_q u_r - u_q v_r, & X_p &= R A_p + I B_p, & Y_p &= I A_p - R B_p.
+\end{align*}
+Verificamos paso a paso cada una de las cinco identidades de \path{identidades_medio_angulo_posII_mmm_c1}:
+\begin{enumerate}
+  \item \textbf{Identidad de Brahmagupta--Fibonacci:}
+  \begin{align*}
+    A_p^2 + B_p^2 &= (u_q^2 u_r^2 - 2 u_q v_q u_r v_r + v_q^2 v_r^2) + (u_q^2 v_r^2 + 2 u_q v_q u_r v_r + v_q^2 u_r^2) \\
+                  &= (u_q^2 + v_q^2)(u_r^2 + v_r^2) = Q W.
+  \end{align*}
+  \item \textbf{Norma rotada:}
+  \begin{align*}
+    X_p^2 + Y_p^2 &= (R^2 A_p^2 + 2 R I A_p B_p + I^2 B_p^2) + (I^2 A_p^2 - 2 R I A_p B_p + R^2 B_p^2) \\
+                  &= (R^2 + I^2)(A_p^2 + B_p^2) = (R^2 + I^2) Q W.
+  \end{align*}
+  \item \textbf{Determinante de medio \'angulo:}
+  \begin{align*}
+    J T - S K &= 2 u_q v_q (u_r^2 - v_r^2) - (u_q^2 - v_q^2)(2 u_r v_r) \\
+              &= 2 (u_q u_r + v_q v_r)(v_q u_r - u_q v_r) = 2 A_m B_m.
+  \end{align*}
+  \item \textbf{Proyecci\'on en $Q$:} calculando los productos cruzados bilineales:
+  \begin{align*}
+    A_p A_m + B_p B_m &= (u_q u_r - v_q v_r)(u_q u_r + v_q v_r) + (u_q v_r + v_q u_r)(v_q u_r - u_q v_r) \\
+                      &= u_q^2 u_r^2 - v_q^2 v_r^2 + v_q^2 u_r^2 - u_q^2 v_r^2 = (u_q^2 + v_q^2)(u_r^2 - v_r^2) = Q T, \\
+    A_p B_m - B_p A_m &= (u_q u_r - v_q v_r)(v_q u_r - u_q v_r) - (u_q v_r + v_q u_r)(u_q u_r + v_q v_r) \\
+                      &= -2 u_r v_r (u_q^2 + v_q^2) = -Q K.
+  \end{align*}
+  Por tanto,
+  \[
+    Y_p A_m + X_p B_m = I (A_p A_m + B_p B_m) + R (A_p B_m - B_p A_m) = Q (I T - R K).
+  \]
+  \item \textbf{Proyecci\'on en $W$:} de manera sim\'etrica calculamos los dos productos bilineales complementarios:
+  \begin{align*}
+    A_p A_m - B_p B_m &= (u_q^2 u_r^2 - v_q^2 v_r^2) - (v_q^2 u_r^2 - u_q^2 v_r^2) \\
+                      &= (u_q^2 - v_q^2)(u_r^2 + v_r^2) = W S, \\
+    A_p B_m + B_p A_m &= (u_q u_r - v_q v_r)(v_q u_r - u_q v_r) + (u_q v_r + v_q u_r)(u_q u_r + v_q v_r) \\
+                      &= 2 u_q v_q (u_r^2 + v_r^2) = W J.
+  \end{align*}
+  Combinando con $X_p = R A_p + I B_p$ y $Y_p = I A_p - R B_p$, resulta
+  \[
+    Y_p A_m - X_p B_m = I (A_p A_m - B_p B_m) - R (A_p B_m + B_p A_m) = W (I S - R J).
+  \]
+\end{enumerate}
+
+\section{Paso 2: Puente de divisibilidad desde la ecuaci\'on de norma}
+
+En el Caso~2, la norma $R^2 + I^2 = P^2$ convierte la segunda identidad del Paso~1 en
+\[
+  X_p^2 + Y_p^2 = P^2 Q W.
+\]
+Combinando esta igualdad con la condici\'on del Caso~2, $Y_p^2 = 4 P^2 B_m^2$, despejamos $X_p^2$:
+\[
+  X_p^2 = P^2 Q W - Y_p^2 = P^2 Q W - 4 P^2 B_m^2 = P^2 \bigl(Q W - 4 B_m^2\bigr).
+\]
+Dado que $Q W - 4 B_m^2 \in \mathbb{Z}$, queda certificada la divisibilidad $P^2 \mid X_p^2$ (\path{divisibilidad_P2_Xp2_posII_mmm_c1}).
+
+\section{Paso 3: Demostraci\'on del Teorema \#572}
+
+En este paso demostramos \path{cierre_caso2_coprimalidad_posII_mmm_c1}. Sean $P, X_p, B_m, D_0 \in \mathbb{Z}$ con $1 < P$, $P^2 \mid X_p^2$, $D_0 = \pm X_p B_m$ y $\operatorname{Coprimos}(P, D_0)$.
+
+\medskip
+\noindent\textbf{Subpaso 3.1 (Transferencia a $D_0^2$).}
+Por $P^2 \mid X_p^2$ existe $k \in \mathbb{Z}$ tal que $X_p^2 = P^2 k$. En ambos signos de $D_0 = \pm X_p B_m$ se cumple $D_0^2 = X_p^2 B_m^2$, de modo que
+\[
+  D_0^2 = (P^2 k) B_m^2 = P \bigl(P k B_m^2\bigr).
+\]
+Llamando $q := P k B_m^2 \in \mathbb{Z}$, obtenemos $D_0^2 = P q$, es decir, $P \mid D_0^2$.
+
+\medskip
+\noindent\textbf{Subpaso 3.2 (Identidad de B\'ezout elevada al cuadrado).}
+Por $\operatorname{Coprimos}(P, D_0)$, existen $a, b \in \mathbb{Z}$ tales que $a P + b D_0 = 1$. Elevando ambos miembros al cuadrado:
+\begin{align*}
+  1 = 1^2 = (a P + b D_0)^2 &= a^2 P^2 + 2 a b P D_0 + b^2 D_0^2 \\
+                             &= a^2 P^2 + 2 a b P D_0 + b^2 (P q) \\
+                             &= P \bigl(a^2 P + 2 a b D_0 + b^2 q\bigr).
+\end{align*}
+Como $m := a^2 P + 2 a b D_0 + b^2 q \in \mathbb{Z}$, se concluye que $P \mid 1$, es decir, $1 = P m$.
+
+\medskip
+\noindent\textbf{Subpaso 3.3 (Contradicci\'on de orden en $\mathbb{Z}$).}
+Consideramos los dos casos exhaustivos para el entero $m$:
+\begin{itemize}
+  \item Si $m \le 0$, como $P > 1 > 0$, la monoton\'ia del producto por un entero positivo da $P m \le P \cdot 0 = 0$, contradiciendo $P m = 1$.
+  \item Si $m \ge 1$, la misma monoton\'ia da $P m \ge P \cdot 1 = P > 1$, contradiciendo igualmente $P m = 1$.
+\end{itemize}
+En todos los casos se alcanza \path{False}, completando la demostraci\'on del Teorema~\#572. Acoplando con el Paso~2 resulta de inmediato \path{cierre_completo_caso2_desde_norma}.
+
+\section{Paso 4: Cierre complementario del Caso 1 por paridad}
+
+Para completar el cierre total de Posici\'on~II $(-1,-1,-1)$ en \path{teorema_maestro_572}, demostramos \path{cierre_caso1_paridad_posII_mmm_c1}. Sean $R \equiv u_q \equiv u_r \equiv 1 \pmod 2$ y $I \equiv v_q \equiv v_r \equiv 0 \pmod 2$. Entonces:
+\begin{itemize}
+  \item $(u_q u_r) \bmod 2 = 1$ (producto de impares) y $(v_q v_r) \bmod 2 = 0$ (m\'ultiplo de $v_q$ par), luego $A_p = u_q u_r - v_q v_r \equiv 1 \pmod 2$.
+  \item $(R A_p) \bmod 2 = 1$ (producto de impares) y $(I B_p) \bmod 2 = 0$ (m\'ultiplo de $I$ par), luego $X_p = R A_p + I B_p \equiv 1 \pmod 2$.
+\end{itemize}
+Sin embargo, en el Caso~1 se exige $X_p = 2 P A_m$ o $X_p = -(2 P A_m) = 2(-P A_m)$, en ambos casos $X_p \equiv 0 \pmod 2$. La contradicci\'on $1 = 0$ cierra el Caso~1.
+
+\section{Paso 5: Ensamblaje del Teorema Maestro y testigos de necesidad}
+
+Reunimos ahora los Pasos~1--4 en la prueba de \path{teorema_maestro_572}. Dada una configuraci\'on de Posici\'on~II $(-1,-1,-1)$ en $c = 1$ con $1 < P$, $R^2 + I^2 = P^2$, paridades $R \equiv u_q \equiv u_r \equiv 1 \pmod 2$, $I \equiv v_q \equiv v_r \equiv 0 \pmod 2$ y coprimalidad $\operatorname{Coprimos}(P, D_0)$, la reducci\'on firmada de la Secci\'on~8.7 impone la disyunci\'on exhaustiva:
+\begin{enumerate}
+  \item \textbf{Rama izquierda (Caso 1):} $X_p = \pm 2 P A_m$. Aplicando directamente \path{cierre_caso1_paridad_posII_mmm_c1} (Paso~4), la incompatibilidad de paridad $1 \equiv 0 \pmod 2$ produce \path{False}.
+  \item \textbf{Rama derecha (Caso 2):} $D_0 = \pm X_p B_m$ y $Y_p^2 = 4 P^2 B_m^2$. Aplicando la segunda identidad del Paso~1 (\path{identidades_medio_angulo_posII_mmm_c1}) y sustituyendo $R^2 + I^2 = P^2$, obtenemos $X_p^2 + Y_p^2 = P^2 Q W$. El Paso~2 entrega entonces $P^2 \mid X_p^2$, y el Teorema~\#572 (Paso~3) cierra la rama mediante la contradicci\'on $P \mid 1$ con $P > 1$.
+\end{enumerate}
+Adem\'as, la verificaci\'on simb\'olica independiente en SymPy~1.14.0 comprob\'o simb\'olicamente las cinco identidades polin\'omicas del medio \'angulo, la identidad algebraica de B\'ezout al cuadrado
+\[
+  (a P + b D_0)^2 = P\bigl(a^2 P + 2 a b D_0\bigr) + b^2 D_0^2,
+\]
+y los dos testigos exactos de necesidad (\path{necesidad_hipotesis_572}, certificados en Lean~4.36.0 con $0$ axiomas), resumidos en la Tabla~1:
+
+\begin{center}
+\footnotesize
+\begin{tabular}{|c|c|c|c|c|l|}
+\hline
+$(P, X_p, B_m, D_0)$ & $1 < P$ & $P^2 \mid X_p^2$ & $D_0 = X_p B_m$ & B\'ezout $(a, b)$ & Conclusi\'on \\
+\hline
+$(1, 3, 1, 3)$ & Falsa & $1 \mid 9$ ($k=9$) & $3 = 3\cdot 1$ & $(1, 0)$ & $1 < P$ es necesaria \\
+$(5, 5, 1, 5)$ & Cierta & $25 \mid 25$ ($k=1$) & $5 = 5\cdot 1$ & No existe & Coprimalidad es necesaria \\
+\hline
+\end{tabular}
+\tablacaption{Verificaci\'on exacta de los testigos de necesidad de hip\'otesis del Teorema~\#572.}
+\end{center}
+
+\section{Paso 6: Correspondencia formal en Lean 4.36.0 y alcance honesto}
+
+La formalizaci\'on autocontenida en Lean~4.36.0 se distribuye en dos archivos sin dependencias externas:
+\begin{itemize}
+  \item \path{Teorema572CierreCaso2PosII.lean}: define \path{Coprimos} y certifica el extracto puro del Teorema~\#572 (\path{cierre_caso2_coprimalidad_posII_mmm_c1}), fiel a \path{FORMAL_N3/AuditoriaSeccion8_7.lean} (l\'ineas~67--91).
+  \item \path{Teorema572CierreCaso2PosIIVerificado.lean}: importa el extracto puro y certifica los cinco motores estructurales y el teorema unificador \path{teorema_maestro_572}.
+\end{itemize}
+
+\begin{center}
+\footnotesize
+\begin{tabular}{|l|p{5.0cm}|l|}
+\hline
+Declaraci\'on Lean 4 & Contenido matem\'atico & Axiomas \\
+\hline
+\path{cierre_caso2_coprimalidad_...} & Teorema \#572: $1<P, P^2\mid X_p^2, \gcd(P,D_0)=1 \Rightarrow \bot$ & \path{[propext, Choice, Quot]} \\
+\path{identidades_medio_angulo_...} & Las 5 identidades de medio \'angulo en $c = 1$ & \path{[propext, Choice, Quot]} \\
+\path{divisibilidad_P2_Xp2_...} & Puente $X_p^2 + Y_p^2 = P^2 Q W, Y_p^2 = 4P^2 B_m^2 \Rightarrow P^2\mid X_p^2$ & \path{[propext, Choice, Quot]} \\
+\path{cierre_completo_caso2_desde_norma} & Cierre Caso 2 directamente desde la norma & \path{[propext, Choice, Quot]} \\
+\path{cierre_caso1_paridad_...} & Cierre Caso 1 por paridad ($X_p$ impar vs par) & \path{[propext, Choice, Quot]} \\
+\path{necesidad_hipotesis_572} & Testigos $(1,3,1,3)$ y $(5,5,1,5)$ & $0$ axiomas \\
+\path{teorema_maestro_572} & Cierre total Posici\'on II $(-1,-1,-1)$ en $c = 1$ & \path{[propext, Choice, Quot]} \\
+\hline
+\end{tabular}
+\tablacaption{Auditor\'ia completa de declaraciones y axiomas en Lean~4.36.0 (\path{Choice} abrevia \path{Classical.choice}; \path{Quot} abrevia \path{Quot.sound}).}
+\end{center}
+
+Ambos archivos compilaron en serie con Lean~4.36.0 (\path{LEAN_NUM_THREADS=1}, \path{-j 1}, \path{LEAN_ACTIVOS: 0}) con \path{EXIT_CODE_EXTRACT = 0}, \path{EXIT_CODE_VERIFICADO = 0}, $0$ errores, $0$ advertencias, $0$~\path{sorry}, $0$~\path{sorryAx} y sin \path{native_decide}.
+
+\medskip
+\noindent\textbf{Cierre de alcance.}
+El Teorema~\#572 cierra de forma incondicional y universal el Caso~2 (y junto con el Caso~1, toda la configuraci\'on Posici\'on~II $(-1,-1,-1)$) del bloque triplemente central de $c = 1$ en $N_3$. El cierre global de $N_3$ y del problema general $9/9$ para $\omega(E) \ge 4$ permanecen abiertos en el Proyecto MILO.
+
+\end{document}

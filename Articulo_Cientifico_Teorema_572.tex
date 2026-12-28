@@ -1,0 +1,143 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,url}
+
+\setlength{\hoffset}{0cm}
+\setlength{\voffset}{0cm}
+\setlength{\oddsidemargin}{-0.04cm}
+\setlength{\evensidemargin}{-0.04cm}
+\setlength{\textwidth}{16cm}
+\setlength{\topmargin}{-0.04cm}
+\setlength{\headheight}{0cm}
+\setlength{\headsep}{0cm}
+\setlength{\textheight}{24.7cm}
+\setlength{\footskip}{1cm}
+\setlength{\emergencystretch}{3em}
+\def\UrlBreaks{\do\/\do\_\do\.\do\-}
+
+\newcounter{tablacnt}
+\newcommand{\tablacaption}[1]{%
+  \refstepcounter{tablacnt}%
+  \par\smallskip\noindent\textbf{Tabla \thetablacnt:} #1\par\medskip
+}
+
+\title{\textbf{Cierre Incondicional por Coprimalidad del Caso 2 de Posici\'on II $(-1,-1,-1)$ en el R\'egimen Triplemente Central de $c = 1$}\\[0.4em]
+\large Teorema \#572 del \'Indice Maestro de MILO (\path{cierre_caso2_coprimalidad_posII_mmm_c1})}
+\author{Guillermo Antonio Rojas Avil\'es\\
+MILO, Honda, Tolima, Colombia\\
+\url{https://cuadradosmagicos3x3.com/}}
+\date{27 de diciembre de 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+En el marco de la investigaci\'on del Proyecto MILO sobre cuadrados m\'agicos $3\times 3$ de nueve cuadrados perfectos estrictamente positivos ($+z^2 > 0$, $z \in \mathbb{Z}_{>0}$), distintos y primitivos con las ocho sumas m\'agicas iguales, demostramos y formalizamos en Lean~4.36.0 el Teorema~\#572 (\path{cierre_caso2_coprimalidad_posII_mmm_c1}), perteneciente a la Secci\'on~8.7 del Nivel~3 ($N_3$, centros triprimos $L = p^a q^b r^c$, cierre total de las $16/16$ configuraciones triplemente centrales de $c = 1$). Probamos que en el Caso~2 de Posici\'on~II con signos $(-1,-1,-1)$, la combinaci\'on de la divisibilidad $P^2 \mid X_p^2$ con la identidad firmada $D_0 = \pm X_p B_m$ implica $P \mid D_0^2$, lo cual contradice la coprimalidad $\gcd(P, D_0) = 1$ siempre que $P > 1$ (en $N_3$, $P \ge 25$). Junto al extracto puro certificamos en Lean~4.36.0 los cinco motores complementarios: (i) las cinco identidades polin\'omicas exactas del medio \'angulo; (ii) el puente de norma $X_p^2 + Y_p^2 = P^2 Q W$ con $Y_p^2 = 4 P^2 B_m^2 \implies P^2 \mid X_p^2$; (iii) el cierre completo del Caso~2 desde la ecuaci\'on de norma; (iv) el cierre complementario por paridad del Caso~1 ($X_p$ impar frente a $\pm 2 P A_m$ par); y (v) testigos sin axiomas que prueban la necesidad estricta de $1 < P$ y de $\gcd(P, D_0) = 1$. Todos los resultados fueron contrastados en SymPy~1.14.0 y certificados en Lean~4.36.0 con $0$~\path{sorry}, sin \path{native_decide} y exclusivamente sobre axiomas est\'andar.
+\end{abstract}
+
+\noindent\textbf{Palabras clave:} cuadrados m\'agicos de cuadrados, problema $9/9$, Nivel~3 ($N_3$), r\'egimen triplemente central ($c = 1$), Posici\'on~II, coprimalidad de B\'ezout, verificaci\'on formal, Lean~4.
+
+\section{Introducci\'on y alcance del resultado}
+
+El problema del cuadrado m\'agico $3\times 3$ de cuadrados perfectos (problema $9/9$), estudiado por Bremner~\cite{bremner1999,bremner2001}, Cain~\cite{cain2022}, Rome y Yamagishi~\cite{romeyamagishi2023} y Auel y Singer~\cite{auelsinger2024}, pregunta si existen nueve enteros positivos y distintos $z_1, \dots, z_9 \in \mathbb{Z}_{>0}$ tales que la matriz $3\times 3$ de sus cuadrados positivos $+z_i^2 > 0$ sea primitiva ($\gcd(z_1, \dots, z_9) = 1$) y cumpla las ocho igualdades de suma m\'agica (tres filas, tres columnas y dos diagonales), todas iguales a $3 E^2$, donde $E$ es la ra\'iz central.
+
+En el Proyecto MILO, tras el cierre incondicional de $N_1$ ($\omega(E) = 1$) y $N_2$ ($\omega(E) = 2$, centros biprimos), el Nivel~3 ($N_3$, centros triprimos $E = p^a q^b r^c$ con primos distintos $p, q, r \equiv 1 \pmod 4$) descompone el sector $c = 1$ en $240$ configuraciones de orientaci\'on: $16$ triplemente centrales (TC), $32$ doblemente centrales (DC), $64$ simplemente centrales (SC) y $128$ triplemente no centrales (TNC). La Secci\'on~8.7 cierra de forma definitiva el bloque triplemente central ($16/16$ TC cerradas al $100\,\%$). Dentro de Posici\'on~II con signos $(-1, -1, -1)$, la reducci\'on firmada bifurca toda soluci\'on posible en exactamente dos casos:
+\begin{itemize}
+  \item \textbf{Caso 1:} $X_p = \pm 2 P A_m$, que falla por paridad al ser $X_p$ impar y $\pm 2 P A_m$ par.
+  \item \textbf{Caso 2:} $D_0 = \pm X_p B_m$ y $Y_p^2 = 4 P^2 B_m^2$, acoplados con la norma $X_p^2 + Y_p^2 = P^2 Q W$ y la coprimalidad $\gcd(P, D_0) = 1$ con $P \ge 25 > 1$.
+\end{itemize}
+El Teorema~\#572 (\path{cierre_caso2_coprimalidad_posII_mmm_c1}) ejecuta el cierre algebraico definitivo del Caso~2.
+
+\medskip
+\noindent\textbf{Teorema \#572 (\path{cierre_caso2_coprimalidad_posII_mmm_c1}, con extensi\'on estructural).}
+\emph{Sean $P, X_p, B_m, D_0 \in \mathbb{Z}$ tales que $1 < P$, $P^2 \mid X_p^2$, $D_0 = \pm X_p B_m$ y $\gcd(P, D_0) = 1$ (en sentido de B\'ezout: existen $a, b \in \mathbb{Z}$ con $a P + b D_0 = 1$). Entonces se llega a una contradicci\'on (\path{False}). M\'as a\'un, acoplado con las identidades de medio \'angulo y el cierre de paridad del Caso~1, queda cerrada incondicionalmente toda la configuraci\'on de Posici\'on~II $(-1,-1,-1)$ en $c = 1$ para todos los primos $p, q, r \equiv 1 \pmod 4$ y todos los exponentes $a, b, c \ge 1$.}
+
+\medskip
+\noindent\textbf{Delimitaci\'on honesta del alcance.}
+El Teorema~\#572 cierra incondicionalmente el Caso~2 de Posici\'on~II $(-1, -1, -1)$ en el r\'egimen triplemente central de $c = 1$ (y, junto con el Caso~1 en \path{teorema_maestro_572}, toda esa configuraci\'on de las $16/16$ TC de $c = 1$, sin restricciones sobre los primos ni los exponentes). No cierra por s\'i solo las configuraciones abiertas de $c = 1$ (SC y TNC), las ramas residuales de $c = 2$ ni el cierre global de $N_3$ ni el problema general $9/9$ para $\omega(E) \ge 4$, que permanecen abiertos.
+
+\section{Identidades de medio \'angulo y puente de norma}
+
+En la parametrizaci\'on gaussiana del r\'egimen triplemente central de $c = 1$, se escriben los bloques de $q$ y $r$ como $Q = u_q^2 + v_q^2$, $W = u_r^2 + v_r^2$, $S = u_q^2 - v_q^2$, $J = 2 u_q v_q$, $T = u_r^2 - v_r^2$, $K = 2 u_r v_r$, y las combinaciones bilineales
+\[
+  A_p = u_q u_r - v_q v_r, \quad B_p = u_q v_r + v_q u_r, \quad A_m = u_q u_r + v_q v_r, \quad B_m = v_q u_r - u_q v_r,
+\]
+junto con las rotaciones $X_p = R A_p + I B_p$ y $Y_p = I A_p - R B_p$, donde $R^2 + I^2 = P^2$. El teorema \path{identidades_medio_angulo_posII_mmm_c1} certifica las cinco identidades polin\'omicas exactas:
+\begin{align*}
+  A_p^2 + B_p^2 &= Q W, & X_p^2 + Y_p^2 &= (R^2 + I^2) Q W, \\
+  J T - S K &= 2 A_m B_m, & Q (I T - R K) &= Y_p A_m + X_p B_m, \\
+  W (I S - R J) &= Y_p A_m - X_p B_m.
+\end{align*}
+Cuando $R^2 + I^2 = P^2$, la segunda identidad se convierte en la ecuaci\'on de norma $X_p^2 + Y_p^2 = P^2 Q W$. En el Caso~2, la condici\'on $Y_p^2 = 4 P^2 B_m^2$ se sustituye directamente para despejar $X_p^2$:
+\begin{equation}
+  X_p^2 = P^2 Q W - 4 P^2 B_m^2 = P^2 \bigl(Q W - 4 B_m^2\bigr),
+  \label{eq:div_P2_Xp2}
+\end{equation}
+lo cual establece el puente \path{divisibilidad_P2_Xp2_posII_mmm_c1}: $P^2 \mid X_p^2$.
+
+\section{Demostraci\'on del Teorema \#572 y necesidad de hip\'otesis}
+
+A partir de $P^2 \mid X_p^2$ y $D_0 = \pm X_p B_m$, el argumento de coprimalidad de B\'ezout cierra el Caso~2 en tres pasos elementales sin requerir factorizaci\'on prima:
+\begin{enumerate}
+  \item \textbf{Transferencia de divisibilidad:} existe $k \in \mathbb{Z}$ tal que $X_p^2 = P^2 k$. Elevando $D_0 = \pm X_p B_m$ al cuadrado se obtiene $D_0^2 = X_p^2 B_m^2 = P^2 k B_m^2 = P (P k B_m^2)$, de donde $P \mid D_0^2$, es decir, $D_0^2 = P q$ con $q := P k B_m^2 \in \mathbb{Z}$.
+  \item \textbf{Elevaci\'on al cuadrado de la identidad de B\'ezout:} por la coprimalidad $\gcd(P, D_0) = 1$, existen $a, b \in \mathbb{Z}$ tales que $a P + b D_0 = 1$. Elevando al cuadrado y sustituyendo $D_0^2 = P q$,
+  \[
+    1 = (a P + b D_0)^2 = a^2 P^2 + 2 a b P D_0 + b^2 D_0^2 = P \bigl(a^2 P + 2 a b D_0 + b^2 q\bigr),
+  \]
+  lo cual prueba $P \mid 1$.
+  \item \textbf{Contradicci\'on de orden:} sea $m \in \mathbb{Z}$ tal que $1 = P m$. Si $m \le 0$, como $P > 1 > 0$ se tiene $P m \le 0 < 1$; si $m \ge 1$, entonces $P m \ge P > 1$. En ambos casos se contradice $P m = 1$.
+\end{enumerate}
+
+\noindent\textbf{Necesidad estricta de las hip\'otesis (\path{necesidad_hipotesis_572}).}
+El paquete formal certifica sin axiomas dos testigos que demuestran que ninguna de las dos hip\'otesis cr\'iticas ($1 < P$ y $\gcd(P, D_0) = 1$) puede relajarse:
+\begin{center}
+\footnotesize
+\begin{tabular}{|c|c|c|c|c|l|}
+\hline
+$(P, X_p, B_m, D_0)$ & $1 < P$ & $P^2 \mid X_p^2$ & $D_0 = \pm X_p B_m$ & $\gcd(P, D_0)$ & Hip\'otesis omitida \\
+\hline
+$(1, 3, 1, 3)$ & No & S\'i ($1 \mid 9$) & S\'i ($3 = 3 \cdot 1$) & $1$ (coprimos) & Falla sin $1 < P$ \\
+$(5, 5, 1, 5)$ & S\'i & S\'i ($25 \mid 25$) & S\'i ($5 = 5 \cdot 1$) & $5 \ne 1$ & Falla sin $\gcd(P, D_0) = 1$ \\
+\hline
+\end{tabular}
+\tablacaption{Testigos de necesidad estricta verificados en SymPy~1.14.0 y Lean~4.36.0 (\path{necesidad_hipotesis_572}, $0$ axiomas).}
+\end{center}
+
+\section{Cierre unificado de Posici\'on II $(-1,-1,-1)$}
+
+En el Caso~1 (\path{cierre_caso1_paridad_posII_mmm_c1}), la paridad de los bloques impares $R, u_q, u_r \equiv 1 \pmod 2$ y pares $I, v_q, v_r \equiv 0 \pmod 2$ fuerza $A_p = u_q u_r - v_q v_r \equiv 1 \pmod 2$ y $X_p = R A_p + I B_p \equiv 1 \pmod 2$, lo cual es incompatible con $X_p = \pm 2 P A_m \equiv 0 \pmod 2$. Al unir este resultado con \path{cierre_completo_caso2_desde_norma} en \path{teorema_maestro_572}, ambas ramas de Posici\'on~II $(-1,-1,-1)$ quedan cerradas incondicionalmente.
+
+\section{Verificaci\'on formal en Lean 4.36.0}
+
+El paquete formal consta del extracto puro \path{Teorema572CierreCaso2PosII.lean} y del objetivo Lake \path{Teorema572CierreCaso2PosIIVerificado.lean}, compilados en serie con Lean~4.36.0 (\path{LEAN_NUM_THREADS=1}, \path{-j 1}, \path{LEAN_ACTIVOS: 0}) con \path{EXIT_CODE = 0}, $0$ errores, $0$ advertencias, $0$~\path{sorry}, $0$~\path{sorryAx} y sin \path{native_decide}.
+
+\begin{center}
+\footnotesize
+\begin{tabular}{|l|p{5.0cm}|l|}
+\hline
+Declaraci\'on Lean 4 & Contenido matem\'atico & Axiomas \\
+\hline
+\path{cierre_caso2_coprimalidad_...} & Teorema \#572: $1<P, P^2\mid X_p^2, \gcd(P,D_0)=1 \Rightarrow \bot$ & \path{[propext, Choice, Quot]} \\
+\path{identidades_medio_angulo_...} & Las 5 identidades de medio \'angulo en $c = 1$ & \path{[propext, Choice, Quot]} \\
+\path{divisibilidad_P2_Xp2_...} & Puente $X_p^2 + Y_p^2 = P^2 Q W, Y_p^2 = 4P^2 B_m^2 \Rightarrow P^2\mid X_p^2$ & \path{[propext, Choice, Quot]} \\
+\path{cierre_completo_caso2_desde_norma} & Cierre Caso 2 directamente desde la norma & \path{[propext, Choice, Quot]} \\
+\path{cierre_caso1_paridad_...} & Cierre Caso 1 por paridad ($X_p$ impar vs par) & \path{[propext, Choice, Quot]} \\
+\path{necesidad_hipotesis_572} & Testigos $(1,3,1,3)$ y $(5,5,1,5)$ & $0$ axiomas \\
+\path{teorema_maestro_572} & Cierre total Posici\'on II $(-1,-1,-1)$ en $c = 1$ & \path{[propext, Choice, Quot]} \\
+\hline
+\end{tabular}
+\tablacaption{Correspondencia formal en Lean~4.36.0 (\path{Choice} abrevia \path{Classical.choice} y \path{Quot} abrevia \path{Quot.sound}).}
+\end{center}
+
+\begin{thebibliography}{9}
+\bibitem{bremner1999} A.~Bremner, \emph{On squares of squares}, Acta Arithmetica \textbf{88} (1999), 289--297.
+\bibitem{bremner2001} A.~Bremner, \emph{On squares of squares II}, Acta Arithmetica \textbf{99} (2001), 289--308.
+\bibitem{cain2022} A.~J.~Cain, \emph{Magic squares of squares and the congruent number problem}, preprint arXiv:2204.04192 (2022).
+\bibitem{romeyamagishi2023} N.~Rome y S.~Yamagishi, \emph{On the existence of magic squares of powers}, preprint arXiv:2306.03970 (2023).
+\bibitem{auelsinger2024} A.~Auel y A.~Singer, \emph{Magic squares of squares and geometry of surfaces}, notas y comunicaciones del programa de superficies K3 / del Pezzo (2024).
+\bibitem{milo87} Proyecto MILO, \emph{Fuente formal del Teorema \#572}, archivo \path{FORMAL_N3/AuditoriaSeccion8_7.lean}, l\'ineas 67--91 (Secci\'on~8.7), 2026.
+\bibitem{dem572} G.~A.~Rojas Avil\'es, \emph{Demostraci\'on Completa del Teorema \#572 de MILO (\path{cierre_caso2_coprimalidad_posII_mmm_c1})}, documento adjunto \path{Demostracion_Completa_Teorema_572.pdf}, 2026.
+\end{thebibliography}
+
+\end{document}

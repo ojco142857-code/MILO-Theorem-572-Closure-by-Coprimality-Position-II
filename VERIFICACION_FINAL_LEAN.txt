@@ -1,0 +1,31 @@
+VERIFICACION FORMAL FINAL — TEOREMA #572 DE MILO
+=================================================
+Teorema: CuadradosMagicos3x3.Nivel3.cierre_caso2_coprimalidad_posII_mmm_c1
+Seccion del cuaderno: 8.7 (FORMAL_N3/AuditoriaSeccion8_7.lean, lineas 67-91)
+Fecha local (Honda, Tolima, Colombia): 2026-12-27 14:11 COT
+Toolchain: leanprover/lean4:v4.36.0
+Compilacion en serie: LEAN_NUM_THREADS=1, -j 1, LEAN_ACTIVOS=0
+
+RESULTADO DE COMPILACION
+------------------------
+- Teorema572CierreCaso2PosII.lean:           EXIT_CODE = 0 (0 errores, 0 advertencias)
+- Teorema572CierreCaso2PosIIVerificado.lean: EXIT_CODE = 0 (0 errores, 0 advertencias)
+- sorry / sorryAx: 0
+- native_decide: 0 (no utilizado)
+
+AXIOMAS VERIFICADOS (#print axioms)
+-----------------------------------
+1. CuadradosMagicos3x3.Nivel3.cierre_caso2_coprimalidad_posII_mmm_c1 : [propext, Classical.choice, Quot.sound]
+2. MILO.Teorema572.identidades_medio_angulo_posII_mmm_c1             : [propext, Classical.choice, Quot.sound]
+3. MILO.Teorema572.divisibilidad_P2_Xp2_posII_mmm_c1                 : [propext, Classical.choice, Quot.sound]
+4. MILO.Teorema572.cierre_completo_caso2_desde_norma                 : [propext, Classical.choice, Quot.sound]
+5. MILO.Teorema572.cierre_caso1_paridad_posII_mmm_c1                 : [propext, Classical.choice, Quot.sound]
+6. MILO.Teorema572.necesidad_hipotesis_572                           : 0 axiomas
+7. MILO.Teorema572.teorema_maestro_572                               : [propext, Classical.choice, Quot.sound]
+
+CONTRASTE SIMBOLICO Y MAQUETACION PDF
+-------------------------------------
+- SymPy 1.14.0: ALL_OK (5 identidades de medio angulo, Bezout al cuadrado y testigos (1,3,1,3), (5,5,1,5))
+- Articulo_Cientifico_Teorema_572.pdf:   4 paginas (min 4), undef=0, overfull=0, pagebreaks=0, floats=0, md_bold=0
+- Demostracion_Completa_Teorema_572.pdf: 5 paginas (min 5), undef=0, overfull=0, pagebreaks=0, floats=0, md_bold=0
+- Compuerta automatica compilar_pdfs_teorema.py: ALL_OK=True
